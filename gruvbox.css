@@ -1,8 +1,48 @@
 /* meyer reset -- http://meyerweb.com/eric/tools/css/reset/ , v2.0 | 20110126 | License: none (public domain) */
 
-@include-when-export url(https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap);
+@include-when-export url(https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+SC:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap);
 
 /* =========== */
+
+/* pt-serif-regular - latin */
+@font-face {
+  font-family: 'PT Serif';
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: local('PT Serif'), local('PTSerif-Regular'), url('./gruvbox/pt-serif-v11-latin-regular.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* pt-serif-italic - latin */
+@font-face {
+  font-family: 'PT Serif';
+  font-style: italic;
+  font-weight: normal;
+  font-display: swap;
+  src: local('PT Serif Italic'), local('PTSerif-Italic'), url('./gruvbox/pt-serif-v11-latin-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* pt-serif-700 - latin */
+@font-face {
+  font-family: 'PT Serif';
+  font-style: normal;
+  font-weight: bold;
+  font-display: swap;
+  src: local('PT Serif Bold'), local('PTSerif-Bold'), url('./gruvbox/pt-serif-v11-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* pt-serif-700italic - latin */
+@font-face {
+  font-family: 'PT Serif';
+  font-style: italic;
+  font-weight: bold;
+  font-display: swap;
+  src: local('PT Serif Bold Italic'), local('PTSerif-BoldItalic'), url('./gruvbox/pt-serif-v11-latin-700italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* maple-mono-regular - latin */
 @font-face {
@@ -60,27 +100,33 @@
 
 /*
  * 字体方案
- *   英文 / 数字：Maple Mono（等宽字体）
- *   中文：Source Han Sans（思源黑体）
- * 字体文件已内嵌在 ./gruvbox/ 下，无需安装；本地未加载到时按 font-family 列表逐级降级。
- * 浏览器按「逐字符」匹配字体，所以把英文等宽字体排在前面、
- * 思源黑体排在后面：拉丁字符由 Maple Mono 渲染，汉字自动落到思源黑体。
+ *   正文英文 / 数字：PT Serif（衬线）
+ *   正文中文：Source Han Sans（思源黑体）
+ *   代码块 / 行内代码：英文 Maple Mono（等宽），中文思源黑体
+ * 字体文件已内嵌在 ./gruvbox/ 下，无需安装；未加载到时按 font-family 列表逐级降级。
+ * 浏览器按「逐字符」匹配字体，英文排在中文前面：
+ * 拉丁字符由英文字体渲染，汉字自动落到思源黑体。
  */
 
 :root {
-  /* 英文：Maple Mono（已内嵌），其后是同样只含拉丁字形的等宽字体 */
-  --font-en: 'Maple Mono', 'Maple Mono NF', 'Maple Mono NL', 'JetBrains Mono',
-    'Fira Code', Menlo, Consolas, 'Courier New';
+  /* 正文英文：PT Serif（已内嵌） */
+  --font-en: 'PT Serif', 'Times New Roman', 'SF Pro', Times, Georgia, serif;
   /* 中文：Source Han Sans / 思源黑体（已内嵌），其后为常见替代 */
   --font-zh: 'Source Han Sans SC', 'Source Han Sans CN', 'Source Han Sans',
     '思源黑体', 'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC',
     'Hiragino Sans GB', 'Microsoft YaHei', 'WenQuanYi Micro Hei';
-  /* 兜底：带中文的 Maple Mono 变体及通用等宽字体 */
-  --font-fallback: 'Maple Mono CN', 'Maple Mono NF CN', monospace;
-  --font-body: var(--font-en), var(--font-zh), var(--font-fallback);
+  /* 代码英文：Maple Mono（已内嵌），其后为其它等宽字体 */
+  --font-mono: 'Maple Mono', 'Maple Mono NF', 'Maple Mono NL', 'JetBrains Mono',
+    'Fira Code', Menlo, Consolas, 'Courier New';
+  /* 等宽兜底：带中文的 Maple Mono 变体及通用等宽字体 */
+  --font-mono-fallback: 'Maple Mono CN', 'Maple Mono NF CN', monospace;
+
+  /* 正文：PT Serif + 思源黑体；代码：Maple Mono + 思源黑体 */
+  --font-body: var(--font-en), var(--font-zh), serif;
+  --font-code: var(--font-mono), var(--font-zh), var(--font-mono-fallback);
 
   /* Typora 内部对代码 / 源码视图会读取 --monospace */
-  --monospace: var(--font-body);
+  --monospace: var(--font-code);
 
   --active-file-bg-color: #458588;
   --active-file-text-color: #ebdbb2;
@@ -329,7 +375,7 @@ code,
 tt {
   font-size: .875em;
   line-height: 1.714285em;
-  font-family: var(--font-body);
+  font-family: var(--font-code);
   /* Maple Mono 的连字，代码里保留；不想要可改成 "calt" 0 */
   font-feature-settings: "calt" 1, "liga" 1;
 }
@@ -338,7 +384,7 @@ tt {
 .cm-s-inner.CodeMirror {
   background: none;
   color: #A6ACCD;
-  font-family: var(--font-body);
+  font-family: var(--font-code);
 }
 .cm-s-inner .CodeMirror-gutters {
   border-right: none;
@@ -554,6 +600,7 @@ hr {
 #write pre.md-meta-block {
   min-height: 1.875rem;
   color: #a89984;
+  font-family: var(--font-code);
   border: 0px;
   background: transparent;
   margin-top: -4px;
@@ -566,7 +613,7 @@ hr {
 }
 
 .md-image>.md-meta {
-  font-family: var(--font-body);
+  font-family: var(--font-code);
 }
 
 
